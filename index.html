@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- This line makes the page fit a phone screen instead of shrinking to a tiny desktop view -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2B1416">
+  <title>Hula Doodle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top bar: the name and the two game modes -->
+  <header class="topbar">
+    <h1 class="brand">Hula Doodle</h1>
+    <div class="modes" role="group" aria-label="Game mode">
+      <button id="modeFree" type="button" aria-pressed="true">Free draw</button>
+      <!-- Starts disabled. app.js enables it once the model has loaded. -->
+      <button id="modeChallenge" type="button" aria-pressed="false" disabled>Challenge</button>
+    </div>
+  </header>
+
+  <!-- The guess. It sits ABOVE the pad so a hand never covers it. -->
+  <p id="headline">Draw anything</p>
+
+  <main class="page">
+
+    <section id="stage" class="stage">
+
+      <!-- Challenge info: only shown in Challenge mode -->
+      <section id="challengeBox" class="challenge" hidden>
+        <div class="challenge-top">
+          <p id="target">Draw: ...</p>
+          <p id="roundInfo">Round 1 of 5</p>
+        </div>
+        <div class="challenge-timer">
+          <p id="streak" role="img" aria-label="Correct guesses in a row: 0 of 3">○○○</p>
+          <div id="timer" role="progressbar" aria-label="Time left" aria-valuemin="0" aria-valuemax="20" aria-valuenow="20">
+            <div id="timerFill"></div>
+          </div>
+          <p id="timerText">20 s</p>
+        </div>
+      </section>
+
+      <div class="drawing">
+        <!-- The drawing pad. 800 x 800 is its internal size; CSS decides how big it looks. -->
+        <canvas id="pad" width="800" height="800"></canvas>
+
+        <div class="buttons">
+          <button id="undo" type="button">Undo</button>
+          <button id="clear" type="button">Clear</button>
+          <button id="skip" type="button" hidden>Skip word</button>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <!-- The top 3 guesses are added to this list by app.js -->
+        <ol id="bars"></ol>
+
+        <!-- What the computer sees: your drawing shrunk to 28 x 28 pixels -->
+        <figure class="seen">
+          <canvas id="tiny" width="28" height="28"></canvas>
+          <figcaption>What the computer sees</figcaption>
+        </figure>
+      </aside>
+
+    </section>
+
+    <!-- Shown after round 5 -->
+    <section id="resultsBox" class="results" hidden>
+      <p id="scoreLine">Your five doodles</p>
+      <ol id="gallery"></ol>
+      <div class="buttons">
+        <button id="playAgain" type="button">Play again</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="credit">
+    <p>
+      Trained on <a href="https://github.com/googlecreativelab/quickdraw-dataset" rel="noopener">The Quick, Draw! Dataset</a>
+      by Google, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>.
+      Built with AI assistance.
+    </p>
+  </footer>
+
+  <!-- TensorFlow.js must load BEFORE app.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
